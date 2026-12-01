@@ -11,3 +11,4 @@ wheels/
 output/
 .env
 .DS_Store
+emails_json.py
