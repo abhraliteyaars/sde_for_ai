@@ -10,7 +10,9 @@ log = logging.getLogger(__name__)
 
 def load_emails(path: str | Path) -> list[IncomingEmail]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-
+    # print("*********")
+    # print(data)
+    # print("*********")
     emails = []
     for item in data:
         try:
@@ -24,3 +26,9 @@ def load_emails(path: str | Path) -> list[IncomingEmail]:
                 first["msg"],                          # why, e.g. 'String should have at least 1 character'
             )
     return emails
+
+if __name__ == "__main__":
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
+    data = PROJECT_ROOT / "data" / "emails.json"
+    print(load_emails(data))
+    # print(load_emails(emails))

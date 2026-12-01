@@ -2,8 +2,16 @@ from pathlib import Path
 
 from ticketpilot.loader import load_emails
 from ticketpilot.config import OPENAI_API_KEY,MODEL,MAX_CONCURRENCY,TIMEOUT_SECONDS
+from ticketpilot.llm import llm_function,format_email
+from ticketpilot.models import IncomingEmail,Ticket
 import logging
 
+def classify_emails(emails:list[IncomingEmail]) -> list[Ticket] :
+    tickets = []
+    for email in emails:
+        ticket = llm_function(email)
+        tickets.append(ticket)
+    return tickets
 
 
 def main() -> None:
@@ -29,6 +37,14 @@ def main() -> None:
     data = PROJECT_ROOT / "data" / "emails.json"
     emails = load_emails(data)
     log.info("Loaded %s emails", len(emails))
+    tickets = classify_emails(emails)
+    for ticket in tickets:
+        print(ticket.category, "\n")
+        print(ticket.urgency, "\n")
+        print(ticket.order_id, "\n")
+        print(ticket.summary, "\n")
+    log.info("Loaded %s emails", len(emails))
+
 
 if __name__ == "__main__":
     main()
