@@ -1,5 +1,4 @@
 from pathlib import Path
-
 from ticketpilot.loader import load_emails
 from ticketpilot.config import OPENAI_API_KEY,MODEL,MAX_CONCURRENCY,TIMEOUT_SECONDS
 from ticketpilot.llm import classify,format_email,ClassificationError
