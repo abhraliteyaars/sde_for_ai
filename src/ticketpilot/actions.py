@@ -42,3 +42,7 @@ def route(ticket:Ticket) ->str|None:
     else:
         action_receipt = action(ticket)
         return action_receipt
+
+if __name__ == "__main__":
+    ticket =Ticket(category='delivery', urgency=5, order_id='ORD-10234', summary="Order of 200 branded mugs was due Monday, and the event is tomorrow.")
+    print(route(ticket))
