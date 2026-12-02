@@ -17,7 +17,7 @@ class Ticket(BaseModel):
 
 # TicketResult: the record saved for each processed email.
 class TicketResult(BaseModel):
-    id: str = Field(description="row number of the email id as stored in database")
+    email_id: str = Field(description="row number of the email id as stored in database")
     ticket: Ticket|None = Field(description="the overall ticket object",default = None)
     action: str|None = Field(description="was any action taken against the email?",default = None)
     error_msg: str|None = Field(description="were there any error while processing the email?",default = None)

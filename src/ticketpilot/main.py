@@ -46,6 +46,8 @@ def main() -> None:
         print(ticket.summary, "\n")
     log.info("Loaded %s emails", len(emails))
 
+    
+
 
 if __name__ == "__main__":
     main()

@@ -24,7 +24,7 @@ def format_email(email:IncomingEmail) -> str:
     email_text = f" From:{email.sender} \n" f"Subject:{email.subject} \n" f"{email.body}"
     return email_text
 
-def classify(email:IncomingEmail) -> Ticket:
+def classify(email:IncomingEmail) -> Ticket|None:
     #response to prompt
     try:
         resp = client.chat.completions.parse(
@@ -60,7 +60,7 @@ if __name__ == "__main__":
   }
     )
     ticket = classify(email)
-    print(ticket.category, "\n")
-    print(ticket.urgency, "\n")
-    print(ticket.order_id, "\n")
-    print(ticket.summary, "\n")
+    # print(ticket.category, "\n")
+    # print(ticket.urgency, "\n")
+    # print(ticket.order_id, "\n")
+    # print(ticket.summary, "\n")
