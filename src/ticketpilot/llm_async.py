@@ -52,6 +52,7 @@ async def classify(email:IncomingEmail) -> Ticket:
 # messages=[{"role": "user", "content": email}]
 # print(messages)
 if __name__ == "__main__":
+    
     email =  IncomingEmail.model_validate(
      {
     "id": "E4",
