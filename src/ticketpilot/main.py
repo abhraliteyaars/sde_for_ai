@@ -50,7 +50,7 @@ def main() -> None:
     ticket_results = asyncio.run(classify_emails(emails))
     for ticket_result in ticket_results:
         with open(output_file,'a') as f:
-            f.write(f'\n {ticket_result}')
+            f.write(f'\n {ticket_result.model_dump_json()}')
         
     log.info("Loaded %s emails", len(emails))
 
